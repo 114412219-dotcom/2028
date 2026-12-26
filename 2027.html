@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 生日快樂！Happy Birthday</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Pacifico / Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與基礎背景 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at 20% 20%, #2e1065 0%, #1e1b4b 45%, #0f172a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+        }
+
+        /* 柔和背景光暈裝飾 */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+            animation: drift 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -25px) scale(1.1); }
+        }
+
+        /* 主標題金色發光與浮動動畫 */
+        .title-glow {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 35%, #fbcfe8 70%, #fef08a 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.45));
+            animation: floatTitle 4s ease-in-out infinite, shimmerText 6s linear infinite;
+        }
+
+        @keyframes floatTitle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* 玻璃擬態卡片 */
+        .glass-card {
+            background: rgba(30, 27, 75, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(253, 224, 71, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* 等化器音符條動畫 */
+        .eq-bar {
+            width: 6px;
+            height: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #f59e0b, #f472b6, #fde047);
+            transition: height 0.15s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.55s ease-in-out infinite alternate; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.42s ease-in-out 0.1s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.68s ease-in-out 0.2s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.48s ease-in-out 0.05s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(5) { animation: eqBounce 0.60s ease-in-out 0.15s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(6) { animation: eqBounce 0.45s ease-in-out 0.25s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(7) { animation: eqBounce 0.52s ease-in-out 0.08s infinite alternate; }
+
+        @keyframes eqBounce {
+            0% { height: 6px; opacity: 0.6; }
+            100% { height: 34px; opacity: 1; }
+        }
+
+        /* 蠟燭火焰閃爍動畫 */
+        .flame {
+            transform-origin: center bottom;
+            animation: flicker 0.18s ease-in-out infinite alternate;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .flame-out {
+            opacity: 0 !important;
+            transform: scale(0) translateY(-10px) !important;
+            animation: none !important;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 8px #fbbf24); }
+            100% { transform: scale(1.08, 0.94) rotate(2deg); filter: drop-shadow(0 0 14px #f97316); }
+        }
+
+        /* 吹熄後的煙霧動畫 */
+        .smoke {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke.rising {
+            animation: riseSmoke 2.2s ease-out forwards;
+        }
+
+        @keyframes riseSmoke {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            25% { opacity: 0.65; }
+            100% { opacity: 0; transform: translateY(-48px) scale(2.1); }
+        }
+
+        /* 飄浮音符 */
+        @keyframes floatNote {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.9; }
+            100% { transform: translateY(-70px) rotate(18deg); opacity: 0; }
+        }
+        .floating-note {
+            animation: floatNote 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        /* 按鈕光澤效果 */
+        .btn-party {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .btn-party:hover {
+            transform: translateY(-2px) scale(1.02);
+        }
+        .btn-party:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* 祝福語卡片彈出動畫 */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: popIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-10">
+
+    <!-- 背景環境光暈 -->
+    <div class="ambient-glow w-72 h-72 bg-purple-600 top-[-40px] left-[-40px]"></div>
+    <div class="ambient-glow w-96 h-96 bg-pink-500 bottom-[-80px] right-[-60px]" style="animation-delay: -4s;"></div>
+    <div class="ambient-glow w-64 h-64 bg-amber-400 top-[35%] left-[55%]" style="animation-delay: -7s; opacity: 0.2;"></div>
+
+    <!-- 全螢幕煙火與彩紙 Canvas -->
+    <canvas id="celebrationCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- 主容器 -->
+    <main class="relative z-10 w-full max-w-2xl flex flex-col items-center gap-6 md:gap-8">
+        
+        <!-- 頂部徽章與標題區 -->
+        <header class="text-center flex flex-col items-center gap-3 mt-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-medium tracking-widest uppercase shadow-inner">
+                <span>✨</span> 2027 璀璨生日派對 <span>✨</span>
+            </div>
+
+            <h1 class="title-glow text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight px-2">
+                2027 生日快樂！
+            </h1>
+            <p class="font-display italic text-xl sm:text-2xl text-pink-200/90 tracking-wide">
+                Happy Birthday
+            </p>
+
+            <!-- 可自訂的壽星名字區塊 -->
+            <div class="mt-1 flex flex-wrap items-center justify-center gap-2">
+                <span class="text-slate-300 text-base sm:text-lg">獻給</span>
+                <button id="editNameTrigger" title="點擊修改壽星名字"
+                    class="group inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-pink-300/40 text-amber-300 font-bold text-lg sm:text-xl transition cursor-pointer">
+                    <span id="birthdayNameDisplay">親愛的朋友</span>
+                    <svg class="w-4 h-4 text-pink-200 opacity-75 group-hover:opacity-100 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- 中央派對主卡片 -->
+        <section class="glass-card w-full rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-6 relative overflow-hidden">
+            
+            <!-- 浮動音符容器 -->
+            <div id="notesContainer" class="absolute inset-x-0 bottom-20 h-32 pointer-events-none flex justify-center"></div>
+
+            <!-- 2027 互動式 SVG 生日蛋糕 -->
+            <div class="relative flex flex-col items-center justify-center pt-4">
+                <svg id="cakeSvg" viewBox="0 0 320 230" class="w-64 sm:w-72 md:w-80 h-auto drop-shadow-[0_12px_25px_rgba(0,0,0,0.45)] select-none">
+                    <!-- 盤子 -->
+                    <ellipse cx="160" cy="208" rx="135" ry="16" fill="url(#plateGrad)" />
+                    <ellipse cx="160" cy="204" rx="122" ry="12" fill="#f8fafc" opacity="0.85" />
+
+                    <!-- 蛋糕底層 -->
+                    <path d="M55 155 L55 196 C55 207 265 207 265 196 L265 155 Z" fill="url(#cakeBottomGrad)" />
+                    <ellipse cx="160" cy="155" rx="105" ry="14" fill="#fce7f3" />
+                    <!-- 底層裝飾花邊 -->
+                    <path d="M55 155 Q70 176 85 158 Q100 178 115 158 Q130 178 145 158 Q160 178 175 158 Q190 178 205 158 Q220 178 235 158 Q250 176 265 155 L265 148 L55 148 Z" fill="#fbcfe8" />
+
+                    <!-- 蛋糕上層 -->
+                    <path d="M82 110 L82 146 C82 155 238 155 238 146 L238 110 Z" fill="url(#cakeTopGrad)" />
+                    <ellipse cx="160" cy="110" rx="78" ry="12" fill="#fef3c7" />
+                    <!-- 上層融化奶油 -->
+                    <path d="M82 110 Q95 130 108 113 Q121 132 134 113 Q147 132 160 113 Q173 132 186 113 Q199 132 212 113 Q225 130 238 110 Z" fill="#fffbeb" />
+                    
+                    <!-- 彩糖粒裝飾 -->
+                    <circle cx="110" cy="108" r="3" fill="#f472b6" />
+                    <circle cx="135" cy="112" r="2.8" fill="#38bdf8" />
+                    <circle cx="160" cy="106" r="3" fill="#fbbf24" />
+                    <circle cx="185" cy="112" r="2.8" fill="#a78bfa" />
+                    <circle cx="210" cy="108" r="3" fill="#34d399" />
+
+                    <!-- 金色珍珠點綴 -->
+                    <circle cx="95" cy="180" r="3.5" fill="#fde047" />
+                    <circle cx="127" cy="186" r="3.5" fill="#fde047" />
+                    <circle cx="160" cy="188" r="3.5" fill="#fde047" />
+                    <circle cx="193" cy="186" r="3.5" fill="#fde047" />
+                    <circle cx="225" cy="180" r="3.5" fill="#fde047" />
+
+                    <!-- 2027 造型數字蠟燭 -->
+                    <!-- 2 -->
+                    <g transform="translate(106, 56)">
+                        <line x1="8" y1="0" x2="8" y2="-10" stroke="#475569" stroke-width="2" />
+                        <text x="8" y="48" text-anchor="middle" font-size="48" font-weight="900" fill="url(#goldCandle)" stroke="#fef08a" stroke-width="1.5">2</text>
+                        <path class="flame" d="M8 -32 C16 -18 14 -8 8 -8 C2 -8 0 -18 8 -32 Z" fill="url(#flameGrad)" />
+                        <circle class="smoke" cx="8" cy="-14" r="6" fill="#cbd5e1" />
+                    </g>
+                    <!-- 0 -->
+                    <g transform="translate(138, 56)">
+                        <line x1="12" y1="0" x2="12" y2="-10" stroke="#475569" stroke-width="2" />
+                        <text x="12" y="48" text-anchor="middle" font-size="48" font-weight="900" fill="url(#pinkCandle)" stroke="#fbcfe8" stroke-width="1.5">0</text>
+                        <path class="flame" d="M12 -32 C20 -18 18 -8 12 -8 C6 -8 4 -18 12 -32 Z" fill="url(#flameGrad)" style="animation-delay: -0.08s;" />
+                        <circle class="smoke" cx="12" cy="-14" r="6" fill="#cbd5e1" />
+                    </g>
+                    <!-- 2 -->
+                    <g transform="translate(174, 56)">
+                        <line x1="10" y1="0" x2="10" y2="-10" stroke="#475569" stroke-width="2" />
+                        <text x="10" y="48" text-anchor="middle" font-size="48" font-weight="900" fill="url(#goldCandle)" stroke="#fef08a" stroke-width="1.5">2</text>
+                        <path class="flame" d="M10 -32 C18 -18 16 -8 10 -8 C4 -8 2 -18 10 -32 Z" fill="url(#flameGrad)" style="animation-delay: -0.14s;" />
+                        <circle class="smoke" cx="10" cy="-14" r="6" fill="#cbd5e1" />
+                    </g>
+                    <!-- 7 -->
+                    <g transform="translate(206, 56)">
+                        <line x1="8" y1="0" x2="8" y2="-10" stroke="#475569" stroke-width="2" />
+                        <text x="8" y="48" text-anchor="middle" font-size="48" font-weight="900" fill="url(#pinkCandle)" stroke="#fbcfe8" stroke-width="1.5">7</text>
+                        <path class="flame" d="M8 -32 C16 -18 14 -8 8 -8 C2 -8 0 -18 8 -32 Z" fill="url(#flameGrad)" style="animation-delay: -0.05s;" />
+                        <circle class="smoke" cx="8" cy="-14" r="6" fill="#cbd5e1" />
+                    </g>
+
+                    <!-- SVG 漸層定義 -->
+                    <defs>
+                        <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#e2e8f0" />
+                            <stop offset="100%" stop-color="#94a3b8" />
+                        </linearGradient>
+                        <linearGradient id="cakeBottomGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#be185d" />
+                            <stop offset="50%" stop-color="#ec4899" />
+                            <stop offset="100%" stop-color="#9d174d" />
+                        </linearGradient>
+                        <linearGradient id="cakeTopGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#7c3aed" />
+                            <stop offset="50%" stop-color="#a855f7" />
+                            <stop offset="100%" stop-color="#6d28d9" />
+                        </linearGradient>
+                        <linearGradient id="goldCandle" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fef08a" />
+                            <stop offset="100%" stop-color="#d97706" />
+                        </linearGradient>
+                        <linearGradient id="pinkCandle" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fbcfe8" />
+                            <stop offset="100%" stop-color="#db2777" />
+                        </linearGradient>
+                        <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0%" stop-color="#f97316" />
+                            <stop offset="50%" stop-color="#fbbf24" />
+                            <stop offset="100%" stop-color="#fef9c3" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- 互動慶祝按鈕列 -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-3 w-full">
+                    <button id="blowCandleBtn"
+                        class="btn-party flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-slate-950 font-bold shadow-[0_6px_20px_rgba(251,146,60,0.4)] cursor-pointer text-sm sm:text-base">
+                        <span id="blowIcon">🕯️</span>
+                        <span id="blowText">點擊許願並吹滅蠟燭</span>
+                    </button>
+
+                    <button id="fireworkBtn"
+                        class="btn-party flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 font-semibold cursor-pointer text-sm sm:text-base">
+                        <span>🎆</span>
+                        <span>放煙火</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 分隔線 -->
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-amber-200/30 to-transparent"></div>
+
+            <!-- 音樂播放器區塊 -->
+            <div class="w-full flex flex-col items-center gap-4">
+                <div class="flex items-center justify-between w-full max-w-md px-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                            <span class="text-lg">🎵</span>
+                        </div>
+                        <div class="text-left">
+                            <h2 class="text-sm sm:text-base font-bold text-amber-100 leading-tight">生日快樂歌</h2>
+                            <p class="text-xs text-slate-300">Web Audio API 即時合成</p>
+                        </div>
+                    </div>
+
+                    <!-- 視覺等化器 -->
+                    <div id="equalizer" class="flex items-end gap-1 h-9 px-2" aria-hidden="true">
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                    </div>
+                </div>
+
+                <!-- 即時歌詞顯示區 -->
+                <div class="w-full max-w-md min-h-[3.2rem] px-4 py-2.5 rounded-2xl bg-slate-950/50 border border-white/10 flex flex-col items-center justify-center text-center">
+                    <p id="lyricDisplay" class="text-amber-300 font-bold text-base sm:text-lg tracking-wide transition-all duration-300">
+                        點擊播放，一起唱生日快樂歌吧！🎶
+                    </p>
+                </div>
+
+                <!-- 播放器控制按鈕 -->
+                <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+                    <button id="playPauseBtn"
+                        class="btn-party flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold shadow-[0_4px_15px_rgba(236,72,153,0.45)] cursor-pointer text-sm sm:text-base">
+                        <span id="playIcon">▶️</span>
+                        <span id="playText">播放音樂</span>
+                    </button>
+
+                    <button id="restartBtn" title="重新播放"
+                        class="btn-party flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 font-medium cursor-pointer text-sm">
+                        <span>🔁</span>
+                        <span>重新播放</span>
+                    </button>
+
+                    <button id="loopBtn" aria-pressed="true"
+                        class="btn-party flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 font-medium cursor-pointer text-sm">
+                        <span>∞</span>
+                        <span id="loopText">循環：開</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 頁尾小語 -->
+        <footer class="text-center text-xs sm:text-sm text-slate-400 pb-2">
+            願 2027 年的每一天，都充滿愛、笑聲與耀眼的驚喜 ✨
+        </footer>
+    </main>
+
+    <!-- 自訂壽星名字 Modal -->
+    <div id="nameModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="modal-pop glass-card w-full max-w-sm rounded-3xl p-6 flex flex-col gap-4 border border-amber-300/40">
+            <h3 class="text-xl font-bold text-amber-200 flex items-center gap-2">
+                <span>🎉</span> 自訂壽星名字
+            </h3>
+            <p class="text-sm text-slate-300">輸入壽星的名字或暱稱，頁面與祝福卡片都會同步更新喔！</p>
+            <input id="nameInput" type="text" maxlength="20" placeholder="例如：小美、小明、親愛的朋友"
+                class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 transition" />
+            <div class="flex justify-end gap-2 mt-1">
+                <button id="cancelNameBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-sm font-medium cursor-pointer">
+                    取消
+                </button>
+                <button id="saveNameBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 text-sm font-bold cursor-pointer">
+                    儲存
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2027 生日祝福語卡片 Modal -->
+    <div id="wishModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="modal-pop glass-card w-full max-w-md rounded-3xl p-7 text-center flex flex-col items-center gap-4 border border-amber-300/50 relative overflow-hidden">
+            <div class="text-5xl animate-bounce">🎂✨</div>
+            <h3 class="text-2xl font-black text-amber-300">願望已送往星空！</h3>
+            <p id="wishCardText" class="text-base sm:text-lg text-slate-100 leading-relaxed">
+                親愛的朋友，2027 生日快樂！願你新的一歲平安喜樂、夢想閃閃發光，每一個許下的心願都能如期實現！
+            </p>
+            <div class="mt-2 flex flex-wrap justify-center gap-3">
+                <button id="closeWishBtn" class="btn-party px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-bold cursor-pointer">
+                    收下祝福 💖
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 自訂壽星名字互動邏輯
+        // ==========================================
+        let birthdayName = '親愛的朋友';
+        const birthdayNameDisplay = document.getElementById('birthdayNameDisplay');
+        const editNameTrigger = document.getElementById('editNameTrigger');
+        const nameModal = document.getElementById('nameModal');
+        const nameInput = document.getElementById('nameInput');
+        const cancelNameBtn = document.getElementById('cancelNameBtn');
+        const saveNameBtn = document.getElementById('saveNameBtn');
+
+        function openNameModal() {
+            nameInput.value = birthdayName;
+            nameModal.classList.remove('hidden');
+            nameModal.classList.add('flex');
+            setTimeout(() => nameInput.focus(), 50);
+        }
+
+        function closeNameModal() {
+            nameModal.classList.add('hidden');
+            nameModal.classList.remove('flex');
+        }
+
+        function saveBirthdayName() {
+            const val = nameInput.value.trim();
+            birthdayName = val || '親愛的朋友';
+            birthdayNameDisplay.textContent = birthdayName;
+            closeNameModal();
+        }
+
+        editNameTrigger.addEventListener('click', openNameModal);
+        cancelNameBtn.addEventListener('click', closeNameModal);
+        saveNameBtn.addEventListener('click', saveBirthdayName);
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') saveBirthdayName();
+            if (e.key === 'Escape') closeNameModal();
+        });
+        nameModal.addEventListener('click', (e) => {
+            if (e.target === nameModal) closeNameModal();
+        });
+
+        // ==========================================
+        // 2. Web Audio API 生日快樂歌合成播放器
+        // ==========================================
+        let audioCtx = null;
+        let isPlaying = false;
+        let isLooping = true;
+        let currentNoteIndex = 0;
+        let noteTimeout = null;
+        let activeOscillators = [];
+
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playIcon = document.getElementById('playIcon');
+        const playText = document.getElementById('playText');
+        const restartBtn = document.getElementById('restartBtn');
+        const loopBtn = document.getElementById('loopBtn');
+        const loopText = document.getElementById('loopText');
+        const equalizer = document.getElementById('equalizer');
+        const lyricDisplay = document.getElementById('lyricDisplay');
+        const notesContainer = document.getElementById('notesContainer');
+
+        // 頻率對照表 (C4 大調溫馨音高)
+        const NOTES = {
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+            G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25,
+            D5: 587.33, E5: 659.25, F5: 698.46
+        };
+
+        // 生日快樂歌旋律陣列 (F大調，音高、拍數、歌詞)
+        // [音高, 持續秒數, 對應歌詞]
+        const MELODY = [
+            // Happy birthday to you
+            [NOTES.C4, 0.28, '🎵 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.C4, 0.18, '🎵 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.D4, 0.48, '🎵 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.C4, 0.48, '🎵 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.F4, 0.48, '🎵 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.E4, 0.90, '🎵 祝你生日快樂～ (Happy birthday to you)'],
+
+            // Happy birthday to you
+            [NOTES.C4, 0.28, '🎶 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.C4, 0.18, '🎶 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.D4, 0.48, '🎶 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.C4, 0.48, '🎶 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.G4, 0.48, '🎶 祝你生日快樂～ (Happy birthday to you)'],
+            [NOTES.F4, 0.90, '🎶 祝你生日快樂～ (Happy birthday to you)'],
+
+            // Happy birthday dear friend
+            [NOTES.C4, 0.28, '✨ 祝你生日快樂，{name}！'],
+            [NOTES.C4, 0.18, '✨ 祝你生日快樂，{name}！'],
+            [NOTES.C5, 0.48, '✨ 祝你生日快樂，{name}！'],
+            [NOTES.A4, 0.48, '✨ 祝你生日快樂，{name}！'],
+            [NOTES.F4, 0.48, '✨ 祝你生日快樂，{name}！'],
+            [NOTES.E4, 0.48, '✨ 祝你生日快樂，{name}！'],
+            [NOTES.D4, 0.75, '✨ 祝你生日快樂，{name}！'],
+
+            // Happy birthday to you!
+            [NOTES.Bb4, 0.28, '🎂 祝你 2027 生日快樂！(Happy birthday to you!)'],
+            [NOTES.Bb4, 0.18, '🎂 祝你 2027 生日快樂！(Happy birthday to you!)'],
+            [NOTES.A4, 0.48, '🎂 祝你 2027 生日快樂！(Happy birthday to you!)'],
+            [NOTES.F4, 0.48, '🎂 祝你 2027 生日快樂！(Happy birthday to you!)'],
+            [NOTES.G4, 0.48, '🎂 祝你 2027 生日快樂！(Happy birthday to you!)'],
+            [NOTES.F4, 1.15, '🎂 祝你 2027 生日快樂！(Happy birthday to you!)']
+        ];
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 合成柔和溫馨的音樂盒/電鋼琴音色
+        function playTone(freq, duration) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc1.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq, now);
+
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(freq * 2, now); // 泛音增加明亮感
+
+            const osc2Gain = audioCtx.createGain();
+            osc2Gain.gain.setValueAtTime(0.18, now);
+
+            gainNode.gain.setValueAtTime(0.001, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.28, now + 0.03);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            osc1.connect(gainNode);
+            osc2.connect(osc2Gain);
+            osc2Gain.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration + 0.05);
+            osc2.stop(now + duration + 0.05);
+
+            activeOscillators.push(osc1, osc2);
+            osc1.onended = () => {
+                activeOscillators = activeOscillators.filter(o => o !== osc1 && o !== osc2);
+            };
+        }
+
+        function spawnFloatingNote() {
+            const icons = ['♪', '♫', '✨', '🎵', '🎶'];
+            const el = document.createElement('span');
+            el.textContent = icons[Math.floor(Math.random() * icons.length)];
+            el.className = 'floating-note absolute text-xl sm:text-2xl text-amber-300/90';
+            el.style.left = `${20 + Math.random() * 60}%`;
+            el.style.bottom = '0px';
+            notesContainer.appendChild(el);
+            setTimeout(() => el.remove(), 2000);
+        }
+
+        function playNextNote() {
+            if (!isPlaying) return;
+
+            if (currentNoteIndex >= MELODY.length) {
+                if (isLooping) {
+                    currentNoteIndex = 0;
+                    noteTimeout = setTimeout(playNextNote, 600);
+                } else {
+                    pauseMusic();
+                    currentNoteIndex = 0;
+                    lyricDisplay.textContent = '播放完畢！點擊播放再聽一次 🎶';
+                }
+                return;
+            }
+
+            const [freq, dur, lyric] = MELODY[currentNoteIndex];
+            playTone(freq, dur * 1.15);
+            lyricDisplay.textContent = lyric.replace('{name}', birthdayName);
+
+            if (currentNoteIndex % 3 === 0) {
+                spawnFloatingNote();
+            }
+
+            currentNoteIndex++;
+            noteTimeout = setTimeout(playNextNote, dur * 1000);
+        }
+
+        function startMusic() {
+            initAudioContext();
+            isPlaying = true;
+            playIcon.textContent = '⏸️';
+            playText.textContent = '暫停音樂';
+            equalizer.classList.add('eq-playing');
+            playNextNote();
+            launchConfetti(60);
+        }
+
+        function pauseMusic() {
+            isPlaying = false;
+            clearTimeout(noteTimeout);
+            activeOscillators.forEach(osc => {
+                try { osc.stop(); } catch (e) {}
+            });
+            activeOscillators = [];
+            playIcon.textContent = '▶️';
+            playText.textContent = '播放音樂';
+            equalizer.classList.remove('eq-playing');
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                pauseMusic();
+            } else {
+                startMusic();
+            }
+        });
+
+        restartBtn.addEventListener('click', () => {
+            pauseMusic();
+            currentNoteIndex = 0;
+            startMusic();
+        });
+
+        loopBtn.addEventListener('click', () => {
+            isLooping = !isLooping;
+            loopBtn.setAttribute('aria-pressed', String(isLooping));
+            loopText.textContent = isLooping ? '循環：開' : '循環：關';
+            loopBtn.classList.toggle('bg-amber-400/20', isLooping);
+            loopBtn.classList.toggle('border-amber-300/50', isLooping);
+            loopBtn.classList.toggle('text-amber-200', isLooping);
+            loopBtn.classList.toggle('bg-white/5', !isLooping);
+            loopBtn.classList.toggle('border-white/15', !isLooping);
+            loopBtn.classList.toggle('text-slate-400', !isLooping);
+        });
+
+        // ==========================================
+        // 3. 吹蠟燭與許願卡片互動
+        // ==========================================
+        let candlesBlownOut = false;
+        const blowCandleBtn = document.getElementById('blowCandleBtn');
+        const blowIcon = document.getElementById('blowIcon');
+        const blowText = document.getElementById('blowText');
+        const wishModal = document.getElementById('wishModal');
+        const wishCardText = document.getElementById('wishCardText');
+        const closeWishBtn = document.getElementById('closeWishBtn');
+
+        const flames = document.querySelectorAll('.flame');
+        const smokes = document.querySelectorAll('.smoke');
+
+        blowCandleBtn.addEventListener('click', () => {
+            if (!candlesBlownOut) {
+                // 吹滅蠟燭
+                candlesBlownOut = true;
+                flames.forEach(f => f.classList.add('flame-out'));
+                smokes.forEach(s => {
+                    s.classList.remove('rising');
+                    void s.offsetWidth; // 重新觸發動畫
+                    s.classList.add('rising');
+                });
+
+                blowIcon.textContent = '🔥';
+                blowText.textContent = '重新點燃蠟燭';
+
+                // 煙火與彩紙大爆發
+                launchFireworkBurst(4);
+                launchConfetti(100);
+
+                // 延遲顯示溫暖祝福卡片
+                setTimeout(() => {
+                    wishCardText.textContent = `${birthdayName}，2027 生日快樂！願你新的一歲平安喜樂、健康順心，每一個閃閃發光的夢想都能如期實現！✨`;
+                    wishModal.classList.remove('hidden');
+                    wishModal.classList.add('flex');
+                }, 700);
+            } else {
+                // 重新點燃
+                candlesBlownOut = false;
+                flames.forEach(f => f.classList.remove('flame-out'));
+                blowIcon.textContent = '🕯️';
+                blowText.textContent = '點擊許願並吹滅蠟燭';
+            }
+        });
+
+        closeWishBtn.addEventListener('click', () => {
+            wishModal.classList.add('hidden');
+            wishModal.classList.remove('flex');
+        });
+        wishModal.addEventListener('click', (e) => {
+            if (e.target === wishModal) {
+                wishModal.classList.add('hidden');
+                wishModal.classList.remove('flex');
+            }
+        });
+
+        // ==========================================
+        // 4. Canvas 煙火與彩紙特效
+        // ==========================================
+        const canvas = document.getElementById('celebrationCanvas');
+        const ctx = canvas.getContext('2d');
+        const fireworkBtn = document.getElementById('fireworkBtn');
+
+        let particles = [];
+        let confettis = [];
+        const COLORS = ['#fde047', '#f59e0b', '#f472b6', '#c084fc', '#38bdf8', '#34d399', '#ffffff'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createFirework(x, y) {
+            const count = 48;
+            const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = 2 + Math.random() * 5.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.014 + Math.random() * 0.014,
+                    color: Math.random() > 0.3 ? color : COLORS[Math.floor(Math.random() * COLORS.length)],
+                    size: 2 + Math.random() * 2.5
+                });
+            }
+        }
+
+        function launchFireworkBurst(times = 3) {
+            for (let i = 0; i < times; i++) {
+                setTimeout(() => {
+                    const x = canvas.width * (0.2 + Math.random() * 0.6);
+                    const y = canvas.height * (0.15 + Math.random() * 0.35);
+                    createFirework(x, y);
+                }, i * 320);
+            }
+        }
+
+        function launchConfetti(count = 70) {
+            for (let i = 0; i < count; i++) {
+                confettis.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 60,
+                    w: 6 + Math.random() * 6,
+                    h: 8 + Math.random() * 8,
+                    vx: (Math.random() - 0.5) * 3.5,
+                    vy: 2.5 + Math.random() * 4,
+                    rot: Math.random() * 360,
+                    vrot: (Math.random() - 0.5) * 10,
+                    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                    alpha: 1
+                });
+            }
+        }
+
+        fireworkBtn.addEventListener('click', () => {
+            launchFireworkBurst(3);
+            launchConfetti(60);
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 更新與繪製煙火粒子
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.06; // 重力
+                p.vx *= 0.98;
+                p.vy *= 0.98;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 更新與繪製彩紙
+            for (let i = confettis.length - 1; i >= 0; i--) {
+                const c = confettis[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.rot += c.vrot;
+                if (c.y > canvas.height + 20) {
+                    confettis.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate((c.rot * Math.PI) / 180);
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            animate();
+            // 頁面開啟時先放一次歡迎小煙火
+            setTimeout(() => launchFireworkBurst(2), 450);
+        };
+    </script>
+</body>
+</html>
